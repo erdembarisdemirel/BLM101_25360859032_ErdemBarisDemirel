@@ -93,8 +93,8 @@ def main():
     kare = 1
     # Secilen desene gore gerekli renkleri ve boyutlari aliyoruz
     if secim == 1:
-        kare = sayiAl("Bir karenin kenari (piksel): ", 1, min(genislik, yukseklik)) 
-        renkler.append(renkAl("1. renk")) 
+        kare = sayiAl("Bir karenin kenari (piksel): ", 1, min(genislik, yukseklik))
+        renkler.append(renkAl("1. renk"))
         renkler.append(renkAl("2. renk"))
     elif secim == 2:
         adet = sayiAl("Serit sayisi: ", 1, min(10, yukseklik))
