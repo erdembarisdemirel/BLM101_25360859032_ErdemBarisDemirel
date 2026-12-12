@@ -14,7 +14,7 @@ Görsel Veri Temsili ve Piksel Sanatı (RGB & Bitmap)
 ## Proje ve Algoritma Açıklaması
 
 ### Mimari
-Program tek dosyadan oluşuyor ve fonksiyonlar kullanilmistir:
+Program tek dosyadan oluşuyor ve fonksiyonlar kullanılmıştır:
 girdi alma,renk hesaplama,dosya yazma ve ana fonksiyon.
 
 ### Fonksiyonlar
@@ -33,10 +33,10 @@ girdi alma,renk hesaplama,dosya yazma ve ana fonksiyon.
 4. Sonuç P3 formatında desen.ppm dosyasına yazılır.
 
 ### Algoritmalar
-- **Satranç:** Oncelikle kareyi buluruz kare boyutu 2 ise 0 ve 1.noktalar ilk karede 2 ve 3.noktalar ikinci karededir ve bunu bulmayi sadece tam bolme verir.
+- **Satranç:** Öncelikle kareyi buluruz kare boyutu 2 ise 0 ve 1.noktalar ilk karede 2 ve 3.noktalar ikinci karededir ve bunu bulmayı sadece tam bolme verir.
 - Her karenin sütun numarasıyla satır numarasını topluyoruz.
-- Cift mi tek mi diye kontrol ediyoruz.
-- Ciftlere 1.rengi teklere 2.rengi verince desenimiz olusuyor.
+- Çift mi tek mi diye kontrol ediyoruz.
+- Çiftlere 1.rengi teklere 2.rengi verince desenimiz olusuyor.
 -     
 - **Çizgili:** Kaç şerit olacağını ve her şeridin rengini al.
 - Renkleri sırayla bir listeye koy.
