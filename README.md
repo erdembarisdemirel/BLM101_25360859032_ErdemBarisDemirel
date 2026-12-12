@@ -8,8 +8,8 @@ Görsel Veri Temsili ve Piksel Sanatı (RGB & Bitmap)
 
 ## Kurulum ve Çalıştırma
 - Gereken sürüm: Python 3.6 veya üstü
-- Çalıştırmak için: `python src/proje.py`
-- Program `desen.ppm` dosyasını, komutun çalıştırıldığı klasörde oluşturur.
+- Çalıştırmak için: python src/proje.py
+- Program desen.ppm dosyasını, komutun çalıştırıldığı klasörde oluşturur.
   
 ## Proje ve Algoritma Açıklaması
 
