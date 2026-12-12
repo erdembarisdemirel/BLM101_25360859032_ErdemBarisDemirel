@@ -2,7 +2,6 @@
 def sayiAl(deger, enAz, enCok):
     while True:
         cevap = input(deger)
-
         # Girilen degerin sadece rakamlardan olusup olusmadigina bakiyoruz
         if cevap.isdecimal():
             sayi = int(cevap)
@@ -13,8 +12,7 @@ def sayiAl(deger, enAz, enCok):
         else:
             print("Lutfen gecerli bir sayi giriniz.")
 
-
-# Kullanicidan R, G, B renk kodlarini alan fonksiyon
+# R, G, B renk kodlarini aldigimiz fonksiyon
 def renkAl(isim):
     print(f"\n{isim} (her deger 0-255)")
     r = sayiAl("Kirmizi (R): ", 0, 255)
@@ -22,23 +20,21 @@ def renkAl(isim):
     b = sayiAl("Mavi    (B): ", 0, 255)
     return (r, g, b)
 
-
-# Satranc tahtasi deseni icin pikselin rengini hesaplar
+# Satranc tahtasi deseni icin pikselin rengini hesapladıgımız fonksiyon
 def satranc(x, y, renk1, renk2, kare):
-    # Tam bolme ile hangi karede oldugumuzu bulup satir ve sutunu topluyoruz
+
+    # Tam bolme ile hangi karede oldugumuzu bulup satir ve sutunu beraber topluyoruz
     if (x // kare + y // kare) % 2 == 0:
         return renk1
     else:
         return renk2
 
-
-# Cizgili bayrak deseni icin satirin hangi seride dustugunu bulur
+# Cizgili bayrak deseni icin satirin hangi seride dustugunu bulan fonksiyonumuz
 def cizgili(y, yukseklik, renkler):
     serit = y * len(renkler) // yukseklik
     return renkler[serit]
 
-
-# Iki renk arasinda yatay gecis (gradyan) rengini hesaplar
+# Iki renk arasinda yatay gecis rengini hesaplanayan fonksiyonumuz
 def gradyan(x, genislik, renk1, renk2):
     # Genislik 1 ise sifira bolme olmasin diye orani 0 aliyoruz
     if genislik > 1:
@@ -46,41 +42,39 @@ def gradyan(x, genislik, renk1, renk2):
     else:
         oran = 0
 
-    # Kirmizi, yesil ve mavi icin ara degerleri bulup yuvarliyoruz
     r = round(renk1[0] + (renk2[0] - renk1[0]) * oran)
     g = round(renk1[1] + (renk2[1] - renk1[1]) * oran)
+
     b = round(renk1[2] + (renk2[2] - renk1[2]) * oran)
     return (r, g, b)
-
 
 # Hesaplanan pikselleri PPM formatinda dosyaya yazan fonksiyon
 def ppmYaz(dosyaAdi, genislik, yukseklik, olcek, secim, renkler, kare):
     dosya = open(dosyaAdi, "w")
-
-    # PPM (P3) dosya basligi bilgileri
     dosya.write("P3\n")
-    dosya.write(f"{genislik * olcek} {yukseklik * olcek}\n")
+    dosya.write(f"{genislik  olcek} {yukseklik  olcek}\n")
     dosya.write("255\n")
 
-    # Resmin tum satir ve sutunlarini tek tek geziyoruz
+    # Resmin tum satir ve sutunlarini tek tek gezmek icin olan dongu
     for y in range(yukseklik * olcek):
         for x in range(genislik * olcek):
             # Buyutme katsayisina gore gercek koordinati buluyoruz
+
             gercekX = x // olcek
             gercekY = y // olcek
-
             if secim == 1:
                 r, g, b = satranc(gercekX, gercekY, renkler[0], renkler[1], kare)
             elif secim == 2:
                 r, g, b = cizgili(gercekY, yukseklik, renkler)
             else:
                 r, g, b = gradyan(gercekX, genislik, renkler[0], renkler[1])
-
             dosya.write(f"{r} {g} {b}\n")
+     dosya.close()
 
-    dosya.close()
-# Programin akisini yoneten ana fonksiyon
+# Programin akisini yoneten ana fonksiyon bu
+
 def main():
+
     print("--- PPM Piksel Sanati Uretici ---")
     print("1 - Satranc tahtasi")
     print("2 - Cizgili bayrak")
@@ -91,17 +85,21 @@ def main():
     olcek = sayiAl("Buyutme katsayisi (1-20): ", 1, 20)
     renkler = []
     kare = 1
+
     # Secilen desene gore gerekli renkleri ve boyutlari aliyoruz
     if secim == 1:
+
         kare = sayiAl("Bir karenin kenari (piksel): ", 1, min(genislik, yukseklik))
         renkler.append(renkAl("1. renk"))
         renkler.append(renkAl("2. renk"))
+
     elif secim == 2:
         adet = sayiAl("Serit sayisi: ", 1, min(10, yukseklik))
         for i in range(adet):
             renk = renkAl(f"{i + 1}. serit rengi")
             renkler.append(renk)
     else:
+
         renkler.append(renkAl("Baslangic rengi"))
         renkler.append(renkAl("Bitis rengi"))
     dosyaAdi = "desen.ppm"
