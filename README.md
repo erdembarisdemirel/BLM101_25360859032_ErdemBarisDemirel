@@ -37,14 +37,14 @@ girdi alma,renk hesaplama,dosya yazma ve ana fonksiyon.
 - Her karenin sütun numarasıyla satır numarasını topluyoruz.
 - Cift mi tek mi diye kontrol ediyoruz.
 - Ciftlere 1.rengi teklere 2.rengi verince desenimiz olusuyor.
-    
+-     
 - **Çizgili:** Kaç şerit olacağını ve her şeridin rengini al.
 - Renkleri sırayla bir listeye koy.
-- Resmi satır satır gez.
+- Resmi nokta nokta gez.
 - Her satırın hangi şeride düştüğünü hesapla.
 - O satırdaki bütün noktaları listedeki o renge boya.
- 
-- **Gradyan:** a + (b - a) * oran ile ara renk hesaplanır.
+- 
+- **Gradyan:** 
 - Başlangıç ve bitiş rengini al.
 - Resmi satır satır, her satırda da nokta nokta gez.
 - Noktanın ne kadar sağda olduğunu hesapla:
