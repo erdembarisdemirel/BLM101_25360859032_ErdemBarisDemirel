@@ -28,12 +28,12 @@ girdi alma,renk hesaplama,dosya yazma ve ana fonksiyon.
 
 ### Çalışma Mantığı
 1. Kullanıcı desen, boyut, büyütme ve renk bilgilerini girer.
-2. Seçilen desene göre `piksel_rengi` fonksiyonu tanımlanır.
+2. Seçilen desene göre piksel_rengi fonksiyonu tanımlanır.
 3. İç içe iki döngü her pikseli gezer ve rengini hesaplar.
-4. Sonuç P3 formatında `desen.ppm` dosyasına yazılır.
+4. Sonuç P3 formatında desen.ppm dosyasına yazılır.
 
 ### Algoritmalar
-- **Satranç:** `(x // kare + y // kare) % 2` ile renk seçilir.
-- **Çizgili:** `y * şerit_sayısı // yükseklik` şerit numarasını verir.
-- **Gradyan:** `a + (b - a) * oran` ile ara renk hesaplanır.
+- **Satranç:** (x // kare + y // kare) % 2 ile renk seçilir.
+- **Çizgili:** y * şerit_sayısı // yükseklik şerit numarasını verir.
+- **Gradyan:** a + (b - a) * oran ile ara renk hesaplanır.
   
