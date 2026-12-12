@@ -33,7 +33,21 @@ girdi alma,renk hesaplama,dosya yazma ve ana fonksiyon.
 4. Sonuç P3 formatında desen.ppm dosyasına yazılır.
 
 ### Algoritmalar
-- **Satranç:** (x // kare + y // kare) % 2 ile renk seçilir.
-- **Çizgili:** y * şerit_sayısı // yükseklik şerit numarasını verir.
+- **Satranç:** Oncelikle kareyi buluruz kare boyutu 2 ise 0 ve 1.noktalar ilk karede 2 ve 3.noktalar ikinci karededir ve bunu bulmayi sadece tam bolme verir.
+- Her karenin sütun numarasıyla satır numarasını topluyoruz.
+- Cift mi tek mi diye kontrol ediyoruz.
+- Ciftlere siyah teklere beyaz verince desenimiz olusuyor.
+    
+- **Çizgili:** Kaç şerit olacağını ve her şeridin rengini al.
+- Renkleri sırayla bir listeye koy.
+- Resmi satır satır gez.
+- Her satırın hangi şeride düştüğünü hesapla.
+- O satırdaki bütün noktaları listedeki o renge boya.
+ 
 - **Gradyan:** a + (b - a) * oran ile ara renk hesaplanır.
+- Başlangıç ve bitiş rengini al.
+- Resmi satır satır, her satırda da nokta nokta gez.
+- Noktanın ne kadar sağda olduğunu hesapla:
+- Kırmızı, yeşil ve mavi için ayrı ayrı ara değeri bul:
+- Noktayı bu renge boya.
   
