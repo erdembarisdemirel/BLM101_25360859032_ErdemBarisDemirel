@@ -1,8 +1,9 @@
-
+# Kullanicidan belirtilen aralikta tam sayi almak icin fonksiyon
 def sayiAl(deger, enAz, enCok):
     while True:
         cevap = input(deger)
 
+        # Girilen degerin sadece rakamlardan olusup olusmadigina bakiyoruz
         if cevap.isdecimal():
             sayi = int(cevap)
             if enAz <= sayi <= enCok:
@@ -13,6 +14,7 @@ def sayiAl(deger, enAz, enCok):
             print("Lutfen gecerli bir sayi giriniz.")
 
 
+# Kullanicidan R, G, B renk kodlarini alan fonksiyon
 def renkAl(isim):
     print(f"\n{isim} (her deger 0-255)")
     r = sayiAl("Kirmizi (R): ", 0, 255)
@@ -21,38 +23,49 @@ def renkAl(isim):
     return (r, g, b)
 
 
+# Satranc tahtasi deseni icin pikselin rengini hesaplar
 def satranc(x, y, renk1, renk2, kare):
+    # Tam bolme ile hangi karede oldugumuzu bulup satir ve sutunu topluyoruz
     if (x // kare + y // kare) % 2 == 0:
         return renk1
     else:
         return renk2
 
 
+# Cizgili bayrak deseni icin satirin hangi seride dustugunu bulur
 def cizgili(y, yukseklik, renkler):
     serit = y * len(renkler) // yukseklik
     return renkler[serit]
 
 
+# Iki renk arasinda yatay gecis (gradyan) rengini hesaplar
 def gradyan(x, genislik, renk1, renk2):
+    # Genislik 1 ise sifira bolme hatasi olmamasi icin orani 0 yapiyoruz
     if genislik > 1:
         oran = x / (genislik - 1)
     else:
         oran = 0
 
+    # Kirmizi, yesil ve mavi icin ara degerleri bulup yuvarliyoruz
     r = round(renk1[0] + (renk2[0] - renk1[0]) * oran)
     g = round(renk1[1] + (renk2[1] - renk1[1]) * oran)
     b = round(renk1[2] + (renk2[2] - renk1[2]) * oran)
     return (r, g, b)
 
 
+# Hesaplanan pikselleri PPM formatinda dosyaya yazan fonksiyon
 def ppmYaz(dosyaAdi, genislik, yukseklik, olcek, secim, renkler, kare):
     dosya = open(dosyaAdi, "w")
+
+    # PPM (P3) dosya basligi bilgileri
     dosya.write("P3\n")
     dosya.write(f"{genislik * olcek} {yukseklik * olcek}\n")
     dosya.write("255\n")
 
+    # Resmin tum satir ve sutunlarini tek tek geziyoruz
     for y in range(yukseklik * olcek):
         for x in range(genislik * olcek):
+            # Buyutme katsayisina gore gercek koordinati buluyoruz
             gercekX = x // olcek
             gercekY = y // olcek
 
@@ -68,6 +81,7 @@ def ppmYaz(dosyaAdi, genislik, yukseklik, olcek, secim, renkler, kare):
     dosya.close()
 
 
+# Programin akisini yoneten ana fonksiyon
 def main():
     print("--- PPM Piksel Sanati Uretici ---")
     print("1 - Satranc tahtasi")
@@ -82,6 +96,7 @@ def main():
     renkler = []
     kare = 1
 
+    # Secilen desene gore gerekli renkleri ve boyutlari aliyoruz
     if secim == 1:
         kare = sayiAl("Bir karenin kenari (piksel): ", 1, min(genislik, yukseklik))
         renkler.append(renkAl("1. renk"))
