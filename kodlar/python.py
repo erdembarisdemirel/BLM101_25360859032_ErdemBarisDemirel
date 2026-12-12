@@ -40,7 +40,7 @@ def cizgili(y, yukseklik, renkler):
 
 # Iki renk arasinda yatay gecis (gradyan) rengini hesaplar
 def gradyan(x, genislik, renk1, renk2):
-    # Genislik 1 ise sifira bolme hatasi olmamasi icin orani 0 yapiyoruz
+    # genislik - 1 son pikselin tam bitiş rengine ulaşması için.
     if genislik > 1:
         oran = x / (genislik - 1)
     else:
