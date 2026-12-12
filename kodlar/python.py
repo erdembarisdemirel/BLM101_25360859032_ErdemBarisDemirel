@@ -4,7 +4,7 @@ def sayiAl(deger, enAz, enCok):
         cevap = input(deger)  
 
         # Girilen degerin sadece rakamlardan olusup olusmadigina bakiyoruz
-        if cevap.isdecimal():  # isdecimal() metnin sadece rakam olup olmadigini kontrol eder
+        if cevap.isdecimal():  
             sayi = int(cevap)  
             if enAz <= sayi <= enCok:
                 return sayi
