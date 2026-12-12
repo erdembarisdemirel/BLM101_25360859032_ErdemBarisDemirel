@@ -19,12 +19,12 @@ girdi alma,renk hesaplama,dosya yazma ve ana fonksiyon.
 
 ### Fonksiyonlar
  Fonksiyon  Amacı 
--sayiAl  = Belirtilen aralıkta tam sayı alır 
--satranc = Satranç deseninde pikselin rengini bulur 
--cizgili = Pikselin hangi şeritte olduğunu bulur 
--gradyan = İki renk arasındaki ara rengi hesaplar 
--ppm_yaz = Başlığı ve pikselleri dosyaya yazar 
--main    = Programın akışını yönetir 
+- sayiAl  = Belirtilen aralıkta tam sayı alır 
+- satranc = Satranç deseninde pikselin rengini bulur 
+- cizgili = Pikselin hangi şeritte olduğunu bulur 
+- gradyan = İki renk arasındaki ara rengi hesaplar 
+- ppm_yaz = Başlığı ve pikselleri dosyaya yazar 
+- main    = Programın akışını yönetir 
 
 ### Çalışma Mantığı
 1. Kullanıcı desen, boyut, büyütme ve renk bilgilerini girer.
